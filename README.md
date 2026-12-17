@@ -4,7 +4,7 @@ A free, API-ready collection of SVG icons and illustrations — **65,780 SVGs** 
 9 icon packs and 29 illustration packs, organised in clean lowercase-kebab
 folders so every asset has a predictable, URL-friendly path.
 
-**Progress:** 64,912 / 65,780 SVGs committed (98.7%)
+**Progress:** 65,077 / 65,780 SVGs committed (98.9%)
 
 > This repository currently contains the asset library only — there is no
 > server/API code in it yet. Paths below are the file paths you can serve or
@@ -100,7 +100,7 @@ e.g. `icons/bootstrap/0-circle-fill.svg`, `icons/tabler/abacus.svg`
 | `illustrations/doodle-pop-colorful-activities/` | 40 | — | ✅ |
 | `illustrations/drawink-peace/` | 25 | `scenes/` | ✅ |
 | `illustrations/figure-ecology/` | 25 | `scenes/` | ✅ |
-| `illustrations/ghost-builder/` | 165 | `characters/`, `elements/`, `scenes/` | ⏳ |
+| `illustrations/ghost-builder/` | 165 | `characters/`, `elements/`, `scenes/` | ✅ |
 | `illustrations/grain-reframed/` | 25 | `scenes/` | ⏳ |
 | `illustrations/halftone/` | 25 | `scenes/` | ⏳ |
 | `illustrations/halloween/` | 25 | `scenes/` | ⏳ |
