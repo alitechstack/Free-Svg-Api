@@ -4,7 +4,7 @@ A free, API-ready collection of SVG icons and illustrations — **65,780 SVGs** 
 9 icon packs and 29 illustration packs, organised in clean lowercase-kebab
 folders so every asset has a predictable, URL-friendly path.
 
-**Progress:** 65,669 / 65,780 SVGs committed (99.8%)
+**Progress:** 65,694 / 65,780 SVGs committed (99.9%)
 
 > This repository currently contains the asset library only — there is no
 > server/API code in it yet. Paths below are the file paths you can serve or
@@ -114,7 +114,7 @@ e.g. `icons/bootstrap/0-circle-fill.svg`, `icons/tabler/abacus.svg`
 | `illustrations/outlinetone-people/` | 99 | `scenes/` | ✅ |
 | `illustrations/overlap-status/` | 25 | `scenes/` | ✅ |
 | `illustrations/product-hunt/` | 13 | `scenes/` | ✅ |
-| `illustrations/sharpie-valentine/` | 25 | `scenes/` | ⏳ |
+| `illustrations/sharpie-valentine/` | 25 | `scenes/` | ✅ |
 | `illustrations/viralo-christmas/` | 25 | — | ⏳ |
 | `illustrations/white-christmas/` | 11 | `scenes/` | ⏳ |
 | `illustrations/zanzi/` | 50 | `scenes/` | ⏳ |
