@@ -4,7 +4,7 @@ A free, API-ready collection of SVG icons and illustrations — **65,780 SVGs** 
 9 icon packs and 29 illustration packs, organised in clean lowercase-kebab
 folders so every asset has a predictable, URL-friendly path.
 
-**Progress:** 45,199 / 65,780 SVGs committed (68.7%)
+**Progress:** 64,406 / 65,780 SVGs committed (97.9%)
 
 > This repository currently contains the asset library only — there is no
 > server/API code in it yet. Paths below are the file paths you can serve or
@@ -73,7 +73,7 @@ folders so every asset has a predictable, URL-friendly path.
 | ------ | ---- | ---: | ------ |
 | `icons/bootstrap/` | Bootstrap Icons | 2,078 | ✅ |
 | `icons/eva/` | Eva Icons | 490 | ✅ |
-| `icons/fluent/` | Fluent UI System Icons | 19,207 | ⏳ |
+| `icons/fluent/` | Fluent UI System Icons | 19,207 | ✅ |
 | `icons/iconoir/` | Iconoir | 1,671 | ✅ |
 | `icons/material-symbols/` | Material Symbols | 15,207 | ✅ |
 | `icons/phosphor/` | Phosphor Icons | 9,072 | ✅ |
