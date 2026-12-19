@@ -65,7 +65,8 @@ let memoryIndex = null;
 
 export async function loadIndex(env, request) {
   if (memoryIndex) return memoryIndex;
-  const url = new URL(INDEX_PATH, request.url);
+  const version = env?.CF_PAGES_COMMIT_SHA || "dev";
+  const url = new URL(`${INDEX_PATH}?v=${version}`, request.url);
   const cache = globalThis.caches?.default;
   if (cache) {
     const hit = await cache.match(url);
