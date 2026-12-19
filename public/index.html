@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free SVG API - Search 65,780 free icons &amp; illustrations</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%235aa9ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<nav class="top">
+  <a class="brand" href="/"><span class="dot"></span> Free SVG API</a>
+  <div class="nav-links">
+    <a href="/" class="active">Search</a>
+    <a href="/docs">Docs</a>
+    <a href="https://github.com/alitechstack/Free-Svg-Api" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</nav>
+
+<header class="hero container">
+  <h1>Free SVG icons &amp; illustrations</h1>
+  <p class="lead">Search, preview and download 65,780 open SVGs through a free API.</p>
+
+  <form id="search-form" class="searchbar" role="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search icons and illustrations..." autocomplete="off" spellcheck="false" aria-label="Search SVGs">
+    <kbd>/</kbd>
+  </form>
+
+  <div class="controls">
+    <div class="segmented" id="type" role="tablist" aria-label="Type filter">
+      <button type="button" data-type="" class="active">All</button>
+      <button type="button" data-type="icon">Icons</button>
+      <button type="button" data-type="illustration">Illustrations</button>
+    </div>
+    <select id="pack" aria-label="Pack filter"><option value="">All packs</option></select>
+    <button id="random" type="button" class="ghost">Random</button>
+  </div>
+  <p class="stats" id="stats"></p>
+</header>
+
+<main class="container">
+  <div id="status" class="status" aria-live="polite"></div>
+  <div id="results" class="grid"></div>
+  <div id="sentinel"></div>
+  <button id="more" type="button" class="ghost" hidden>Load more</button>
+</main>
+
+<dialog id="modal" class="modal" aria-label="SVG details">
+  <button class="modal-close" id="modal-close" type="button" aria-label="Close">&#10005;</button>
+  <div class="modal-body">
+    <div class="modal-preview"><img id="m-img" alt=""></div>
+    <div class="modal-meta">
+      <h2 id="m-name"></h2>
+      <div class="path" id="m-path"></div>
+      <div class="chips" id="m-chips"></div>
+      <div class="modal-actions">
+        <button id="m-copy-preview" type="button">Copy preview URL</button>
+        <button id="m-copy-download" type="button">Copy download URL</button>
+        <button id="m-copy-code" type="button">Copy SVG code</button>
+        <a id="m-download" class="primary" download>Download SVG</a>
+      </div>
+      <div class="modal-links">
+        <a id="m-open" target="_blank" rel="noopener">Open preview in new tab</a>
+        <a id="m-github" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const LIMIT = 24;
+  const $ = (sel) => document.querySelector(sel);
+
+  const els = {
+    form: $("#search-form"), q: $("#q"), type: $("#type"), pack: $("#pack"), random: $("#random"),
+    stats: $("#stats"), status: $("#status"), results: $("#results"), more: $("#more"), sentinel: $("#sentinel"),
+    modal: $("#modal"), modalClose: $("#modal-close"), mImg: $("#m-img"), mName: $("#m-name"),
+    mPath: $("#m-path"), mChips: $("#m-chips"), mCopyPreview: $("#m-copy-preview"),
+    mCopyDownload: $("#m-copy-download"), mCopyCode: $("#m-copy-code"), mDownload: $("#m-download"),
+    mOpen: $("#m-open"), mGithub: $("#m-github"),
+  };
+
+  const REPO_URL = "https://github.com/alitechstack/Free-Svg-Api";
+
+  const state = { q: "", type: "", pack: "", offset: 0, total: 0, loading: false, seq: 0 };
+
+  const ICONS = {
+    copy: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+    download: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>',
+  };
+
+  async function copyText(text, btn) {
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.classList.add("copied");
+      setTimeout(() => btn.classList.remove("copied"), 1200);
+    } catch {}
+  }
+
+  function flash(btn, text) {
+    if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+    btn.textContent = text;
+    clearTimeout(btn.flashTimer);
+    btn.flashTimer = setTimeout(() => {
+      btn.textContent = btn.dataset.label;
+    }, 1200);
+  }
+
+  async function copyWithFeedback(text, btn) {
+    try {
+      await navigator.clipboard.writeText(text);
+      flash(btn, "Copied");
+    } catch {
+      flash(btn, "Failed");
+    }
+  }
+
+  function skeletonCard() {
+    const el = document.createElement("div");
+    el.className = "card skeleton";
+    el.innerHTML = '<div class="thumb"></div><div class="meta"><div class="line w60"></div><div class="line w40"></div></div>';
+    return el;
+  }
+
+  function quickButton(html, title) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "icon-btn";
+    btn.title = title;
+    btn.setAttribute("aria-label", title);
+    btn.innerHTML = html;
+    btn.addEventListener("click", (event) => event.stopPropagation());
+    return btn;
+  }
+
+  function card(item) {
+    const el = document.createElement("article");
+    el.className = "card";
+    el.tabIndex = 0;
+    el.setAttribute("role", "button");
+    el.setAttribute("aria-label", `${item.name} (${item.pack})`);
+
+    const thumb = document.createElement("div");
+    thumb.className = "thumb";
+    const img = document.createElement("img");
+    img.loading = "lazy";
+    img.alt = item.name;
+    img.src = item.preview_url;
+    thumb.append(img);
+
+    const quick = document.createElement("div");
+    quick.className = "quick";
+    const copyBtn = quickButton(ICONS.copy, "Copy preview URL");
+    copyBtn.addEventListener("click", () => copyText(item.preview_url, copyBtn));
+    const dl = document.createElement("a");
+    dl.className = "icon-btn";
+    dl.href = item.download_url;
+    dl.title = "Download SVG";
+    dl.setAttribute("aria-label", "Download SVG");
+    dl.innerHTML = ICONS.download;
+    dl.addEventListener("click", (event) => event.stopPropagation());
+    quick.append(copyBtn, dl);
+    thumb.append(quick);
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    const title = document.createElement("strong");
+    title.textContent = item.name;
+    title.title = item.id;
+    const sub = document.createElement("span");
+    sub.textContent = `${item.pack}${item.category ? " / " + item.category : ""}`;
+    meta.append(title, sub);
+
+    el.append(thumb, meta);
+    el.addEventListener("click", () => openModal(item));
+    el.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openModal(item);
+      }
+    });
+    return el;
+  }
+
+  function openModal(item) {
+    els.mImg.src = item.preview_url;
+    els.mImg.alt = item.name;
+    els.mName.textContent = item.name;
+    els.mPath.textContent = item.id;
+    els.mChips.replaceChildren(
+      ...item.keywords.slice(0, 14).map((keyword) => {
+        const chip = document.createElement("span");
+        chip.className = "chip";
+        chip.textContent = keyword;
+        return chip;
+      }),
+    );
+    els.mCopyPreview.onclick = () => copyWithFeedback(item.preview_url, els.mCopyPreview);
+    els.mCopyDownload.onclick = () => copyWithFeedback(item.download_url, els.mCopyDownload);
+    els.mCopyCode.onclick = async () => {
+      try {
+        const res = await fetch(item.preview_url);
+        if (!res.ok) throw new Error();
+        await navigator.clipboard.writeText(await res.text());
+        flash(els.mCopyCode, "Copied");
+      } catch {
+        flash(els.mCopyCode, "Failed");
+      }
+    };
+    els.mDownload.href = item.download_url;
+    els.mOpen.href = item.preview_url;
+    els.mGithub.href = `${REPO_URL}/blob/main/${item.id.split("/").map(encodeURIComponent).join("/")}`;
+    els.modal.showModal();
+  }
+
+  function updateStatus() {
+    if (state.loading && state.offset === 0) {
+      els.status.textContent = "Searching...";
+      return;
+    }
+    els.status.textContent = state.q
+      ? `${state.total.toLocaleString()} result${state.total === 1 ? "" : "s"} for "${state.q}"`
+      : state.total
+        ? `Showing ${state.offset.toLocaleString()} of ${state.total.toLocaleString()} SVGs`
+        : "";
+  }
+
+  let inflight = null;
+
+  async function search(reset) {
+    if (state.loading && !reset) return;
+    if (reset) {
+      state.offset = 0;
+      state.total = 0;
+      els.more.hidden = true;
+      if (!els.results.children.length) {
+        for (let i = 0; i < 8; i++) els.results.append(skeletonCard());
+      } else {
+        els.results.classList.add("loading");
+      }
+    }
+    if (inflight) inflight.abort();
+    inflight = new AbortController();
+    const signal = inflight.signal;
+    const seq = ++state.seq;
+    state.loading = true;
+    updateStatus();
+
+    const params = new URLSearchParams({ limit: LIMIT, offset: state.offset });
+    if (state.q) params.set("q", state.q);
+    if (state.type) params.set("type", state.type);
+    if (state.pack) params.set("pack", state.pack);
+
+    try {
+      const res = await fetch(`/api/search?${params}`, { signal });
+      const data = await res.json();
+      if (seq !== state.seq) return;
+      if (!res.ok) throw new Error(data.error || res.statusText);
+      els.results.querySelectorAll(".skeleton").forEach((node) => node.remove());
+      els.results.classList.remove("loading");
+      if (reset) els.results.replaceChildren();
+      state.total = data.total;
+      state.offset += data.results.length;
+      for (const item of data.results) els.results.append(card(item));
+      els.more.hidden = state.offset >= state.total || data.results.length === 0;
+      updateStatus();
+      maybeLoadMore();
+    } catch (err) {
+      if (err.name === "AbortError" || seq !== state.seq) return;
+      els.results.querySelectorAll(".skeleton").forEach((node) => node.remove());
+      els.results.classList.remove("loading");
+      els.status.textContent = `Error: ${err.message}`;
+    } finally {
+      if (seq === state.seq) state.loading = false;
+    }
+  }
+
+  function maybeLoadMore() {
+    if (state.loading || state.offset >= state.total) return;
+    if (els.sentinel.getBoundingClientRect().top < window.innerHeight + 200) search(false);
+  }
+
+  async function loadPacks() {
+    try {
+      const res = await fetch("/api/packs");
+      if (!res.ok) return;
+      const data = await res.json();
+      els.stats.textContent = `${data.total.toLocaleString()} SVGs across ${data.packs.length} packs - free, no auth, CORS enabled`;
+      const groups = {
+        icon: document.createElement("optgroup"),
+        illustration: document.createElement("optgroup"),
+      };
+      groups.icon.label = "Icons";
+      groups.illustration.label = "Illustrations";
+      for (const pack of data.packs) {
+        groups[pack.type]?.append(new Option(`${pack.name} (${pack.count})`, pack.name));
+      }
+      els.pack.append(groups.icon, groups.illustration);
+    } catch {}
+  }
+
+  let debounceTimer;
+  function runSearch(immediate = false) {
+    clearTimeout(debounceTimer);
+    const run = () => {
+      state.q = els.q.value.trim();
+      search(true);
+    };
+    if (immediate) run();
+    else debounceTimer = setTimeout(run, 300);
+  }
+
+  els.q.addEventListener("input", () => runSearch());
+  els.form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    runSearch(true);
+  });
+
+  els.type.querySelectorAll("button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      els.type.querySelectorAll("button").forEach((other) => other.classList.toggle("active", other === btn));
+      state.type = btn.dataset.type;
+      search(true);
+    });
+  });
+
+  els.pack.addEventListener("change", () => {
+    state.pack = els.pack.value;
+    search(true);
+  });
+
+  els.random.addEventListener("click", async () => {
+    const params = new URLSearchParams();
+    if (state.type) params.set("type", state.type);
+    try {
+      const res = await fetch(`/api/random?${params}`);
+      if (res.ok) openModal(await res.json());
+    } catch {}
+  });
+
+  els.more.addEventListener("click", () => search(false));
+  els.modalClose.addEventListener("click", () => els.modal.close());
+  els.modal.addEventListener("click", (event) => {
+    if (event.target === els.modal) els.modal.close();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && document.activeElement !== els.q && !els.modal.open) {
+      event.preventDefault();
+      els.q.focus();
+    }
+  });
+
+  new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) maybeLoadMore();
+  }).observe(els.sentinel);
+
+  loadPacks();
+  search(true);
+</script>
+</body>
+</html>

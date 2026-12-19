@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Docs - Free SVG API</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%235aa9ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<nav class="top">
+  <a class="brand" href="/"><span class="dot"></span> Free SVG API</a>
+  <div class="nav-links">
+    <a href="/">Search</a>
+    <a href="/docs" class="active">Docs</a>
+    <a href="https://github.com/alitechstack/Free-Svg-Api" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</nav>
+
+<header class="hero container">
+  <h1>API Documentation</h1>
+  <p class="lead">A free JSON API over 65,780 SVG icons and illustrations. No auth, no keys, CORS enabled.</p>
+  <div class="pill-row">
+    <span class="pill">Base URL: <code data-origin>https://free-svg-api.pages.dev</code></span>
+    <span class="pill">Free &amp; open</span>
+    <span class="pill">CORS: *</span>
+    <span class="pill">65,780 SVGs</span>
+  </div>
+</header>
+
+<main class="container docs-layout">
+  <aside class="toc">
+    <a href="#overview">Overview</a>
+    <a href="#concepts">Preview vs download</a>
+    <a href="#search">GET /api/search</a>
+    <a href="#packs">GET /api/packs</a>
+    <a href="#random">GET /api/random</a>
+    <a href="#download">GET /api/download</a>
+    <a href="#meta">GET /api</a>
+    <a href="#errors">Errors</a>
+    <a href="#examples">Code examples</a>
+  </aside>
+
+  <div>
+    <section class="doc-section" id="overview">
+      <h2>Overview</h2>
+      <p class="muted">Every response is JSON except <code>/api/download</code>, which returns the raw SVG file.
+        The SVG files themselves are served by the jsDelivr CDN, so previewing assets costs this API nothing.</p>
+    </section>
+
+    <section class="doc-section" id="concepts">
+      <h2>Preview vs download</h2>
+      <p class="muted">Each result carries two URLs:</p>
+      <ul class="muted">
+        <li><code>preview_url</code> - a jsDelivr CDN URL with <code>Content-Type: image/svg+xml</code>.
+          Use it directly in <code>&lt;img&gt;</code>, CSS <code>background-image</code> or a browser tab.</li>
+        <li><code>download_url</code> - the <code>/api/download</code> endpoint. Returns the same SVG with
+          <code>Content-Disposition: attachment</code>, so the browser saves it with its original filename.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section" id="search">
+      <h2>Search</h2>
+      <div class="endpoint">
+        <h3><span class="method">GET</span> <code>/api/search</code></h3>
+        <p>Keyword search across names, keywords and file paths. All query parameters are optional - call it with no parameters to browse.</p>
+        <table class="doc-table">
+          <thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>q</code></td><td>string</td><td>Keywords, e.g. <code>rocket</code>. Multiple words must all match.</td></tr>
+            <tr><td><code>type</code></td><td>string</td><td><code>icon</code> or <code>illustration</code>. Default: all.</td></tr>
+            <tr><td><code>pack</code></td><td>string</td><td>Pack name, e.g. <code>noodle</code>. See <a href="#packs">/api/packs</a>.</td></tr>
+            <tr><td><code>limit</code></td><td>number</td><td>1-100, default <code>20</code>.</td></tr>
+            <tr><td><code>offset</code></td><td>number</td><td>Pagination offset, default <code>0</code>.</td></tr>
+          </tbody>
+        </table>
+        <div class="codeblock">
+          <pre><code>curl "<span data-origin>https://free-svg-api.pages.dev</span>/api/search?q=rocket&amp;type=illustration&amp;limit=2"</code></pre>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <div class="codeblock">
+          <pre><code>{
+  "query": "rocket",
+  "type": "illustration",
+  "pack": "all",
+  "total": 6,
+  "limit": 2,
+  "offset": 0,
+  "results": [
+    {
+      "id": "illustrations/noodle/scenes/business _ start up, launch, rocket, ....svg",
+      "name": "Business",
+      "pack": "noodle",
+      "type": "illustration",
+      "category": "scenes",
+      "keywords": ["start", "up", "launch", "rocket", "travel", "speed"],
+      "preview_url": "https://cdn.jsdelivr.net/gh/alitechstack/Free-Svg-Api@main/illustrations/noodle/scenes/business%20_%20start%20up%2C%20launch%2C%20rocket%2C%20....svg",
+      "download_url": "https://free-svg-api.pages.dev/api/download?path=illustrations%2Fnoodle%2Fscenes%2Fbusiness%20_%20start%20up....svg"
+    }
+  ]
+}</code></pre>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="packs">
+      <h2>Packs</h2>
+      <div class="endpoint">
+        <h3><span class="method">GET</span> <code>/api/packs</code></h3>
+        <p>All 38 packs with type, SVG count, categories and a sample preview URL.</p>
+        <div class="codeblock">
+          <pre><code>{
+  "total": 65780,
+  "packs": [
+    {
+      "name": "bootstrap",
+      "type": "icon",
+      "count": 2078,
+      "categories": {},
+      "preview_url": "https://cdn.jsdelivr.net/gh/alitechstack/Free-Svg-Api@main/icons/bootstrap/0-circle-fill.svg"
+    }
+  ]
+}</code></pre>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="random">
+      <h2>Random</h2>
+      <div class="endpoint">
+        <h3><span class="method">GET</span> <code>/api/random</code></h3>
+        <p>Returns one random SVG in the same shape as a search result. Optional <code>type</code> parameter: <code>icon</code> or <code>illustration</code>.</p>
+        <div class="codeblock">
+          <pre><code>curl "<span data-origin>https://free-svg-api.pages.dev</span>/api/random?type=icon"</code></pre>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="download">
+      <h2>Download</h2>
+      <div class="endpoint">
+        <h3><span class="method">GET</span> <code>/api/download</code></h3>
+        <p>Streams an SVG with attachment headers. <code>path</code> must be a repo path like
+          <code>icons/bootstrap/0-circle-fill.svg</code> (the <code>id</code> field of any result).</p>
+        <table class="doc-table">
+          <thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>path</code></td><td>string</td><td>Required. Path under <code>icons/</code> or <code>illustrations/</code>.</td></tr>
+          </tbody>
+        </table>
+        <div class="codeblock">
+          <pre><code>curl -OJ "<span data-origin>https://free-svg-api.pages.dev</span>/api/download?path=icons/bootstrap/0-circle-fill.svg"</code></pre>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <div class="codeblock">
+          <pre><code>HTTP/1.1 200 OK
+Content-Type: image/svg+xml
+Content-Disposition: attachment; filename="0-circle-fill.svg"
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=86400</code></pre>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="meta">
+      <h2>API index</h2>
+      <div class="endpoint">
+        <h3><span class="method">GET</span> <code>/api</code></h3>
+        <p>Machine-readable summary of the endpoints and parameters on this page.</p>
+      </div>
+    </section>
+
+    <section class="doc-section" id="errors">
+      <h2>Errors</h2>
+      <table class="doc-table">
+        <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>400</code></td><td>Invalid <code>path</code> on <code>/api/download</code>.</td></tr>
+          <tr><td><code>404</code></td><td>SVG not found, or no results for the random endpoint.</td></tr>
+          <tr><td><code>405</code></td><td>Method not allowed (only GET, HEAD and OPTIONS are accepted).</td></tr>
+          <tr><td><code>503</code></td><td>Search index unavailable - the build step has not run on this deployment.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="doc-section" id="examples">
+      <h2>Code examples</h2>
+      <p class="muted">JavaScript - search and render a preview:</p>
+      <div class="codeblock">
+        <pre><code>const api = "<span data-origin>https://free-svg-api.pages.dev</span>";
+
+const res = await fetch(`${api}/api/search?q=rocket&amp;type=illustration&amp;limit=5`);
+const { total, results } = await res.json();
+
+for (const svg of results) {
+  console.log(svg.name, svg.preview_url, svg.download_url);
+}</code></pre>
+        <button class="copy-btn" type="button">Copy</button>
+      </div>
+      <p class="muted">HTML - use a preview URL directly:</p>
+      <div class="codeblock">
+        <pre><code>&lt;img
+  src="https://cdn.jsdelivr.net/gh/alitechstack/Free-Svg-Api@main/icons/bootstrap/0-circle-fill.svg"
+  alt="0 circle fill icon"
+  width="24" height="24"
+&gt;</code></pre>
+        <button class="copy-btn" type="button">Copy</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+  for (const el of document.querySelectorAll("[data-origin]")) {
+    el.textContent = location.origin;
+  }
+  for (const btn of document.querySelectorAll(".copy-btn")) {
+    btn.addEventListener("click", async () => {
+      const code = btn.closest(".codeblock").querySelector("code");
+      try {
+        await navigator.clipboard.writeText(code.innerText);
+        btn.textContent = "Copied";
+        btn.classList.add("copied");
+      } catch {
+        btn.textContent = "Failed";
+      }
+      setTimeout(() => {
+        btn.textContent = "Copy";
+        btn.classList.remove("copied");
+      }, 1200);
+    });
+  }
+</script>
+</body>
+</html>

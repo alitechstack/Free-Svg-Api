@@ -1,0 +1,12 @@
+{
+  "name": "free-svg-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API for the Free SVG collection - Cloudflare Pages Functions + jsDelivr CDN",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-index.mjs",
+    "dev": "npm run build && wrangler pages dev public",
+    "deploy": "wrangler pages deploy public"
+  }
+}

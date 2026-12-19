@@ -6,9 +6,9 @@ folders so every asset has a predictable, URL-friendly path.
 
 **Progress:** 65,780 / 65,780 SVGs committed (100.0%)
 
-> This repository currently contains the asset library only — there is no
-> server/API code in it yet. Paths below are the file paths you can serve or
-> reference directly (e.g. by a static host, CDN, or a future API layer).
+> The SVGs are served through the jsDelivr CDN, and a small dependency-free API
+> layer (`functions/`, Cloudflare Pages Functions) provides search, packs,
+> random and download endpoints. See [API](#api) below.
 
 ## Stats
 
@@ -62,7 +62,17 @@ folders so every asset has a predictable, URL-friendly path.
 │   ├── viralo-christmas/       # (flat)
 │   ├── white-christmas/        # scenes/
 │   └── zanzi/                  # scenes/
-├── .gitignore                  # ignores .DS_Store
+├── functions/                  # Cloudflare Pages Functions (the API)
+│   ├── _lib.js                 #   shared helpers (URLs, index loading)
+│   ├── _middleware.js          #   CORS
+│   └── api/                    #   /api, /api/search, /api/packs, /api/random, /api/download
+├── public/                     # Pages output dir
+│   ├── index.html              #   demo search UI
+│   └── api/data/index.json     #   generated search index (gitignored)
+├── scripts/
+│   └── build-index.mjs         # scans the SVGs and generates the index
+├── package.json                # scripts only - no dependencies
+├── .gitignore                  # ignores .DS_Store, .wrangler/, generated index
 ├── LICENSE                     # MIT (see License below)
 └── README.md
 ```
@@ -146,6 +156,51 @@ No build step — reference the SVGs by path:
 
 Or inline the SVG contents directly in your markup/component when you need to
 recolor them (icons use `currentColor` where the source pack does).
+
+## API
+
+The SVGs are served by the jsDelivr CDN (free, effectively unlimited
+bandwidth); the JSON API runs as Cloudflare Pages Functions. A search UI is
+served at `/` and full API documentation at `/docs`.
+
+| Endpoint | Description |
+| -------- | ----------- |
+| `GET /api/search?q=&type=&pack=&limit=&offset=` | Keyword search over names, keywords and paths. `type`: `icon` or `illustration`. `limit`: 1–100 (default 20). |
+| `GET /api/packs` | All packs with counts, categories and a sample preview. |
+| `GET /api/random?type=` | A random SVG. |
+| `GET /api/download?path=` | The SVG with `Content-Disposition: attachment` (forces a file download). |
+| `GET /api` | Endpoint documentation. |
+
+Every search result includes two ready-to-use URLs:
+
+- `preview_url` — jsDelivr CDN URL, renders inline in `<img>`, CSS or a browser
+  tab: `https://cdn.jsdelivr.net/gh/alitechstack/Free-Svg-Api@main/<path>`
+- `download_url` — the `/api/download` URL, which saves the file with its
+  original filename.
+
+Example:
+
+```bash
+curl "https://<your-domain>/api/search?q=rocket&type=illustration&limit=3"
+```
+
+### Local development
+
+```bash
+npm run build   # generate public/api/data/index.json
+npm run dev     # build + wrangler pages dev public
+```
+
+### Deployment
+
+Connect this repository to Cloudflare Pages with:
+
+- Build command: `node scripts/build-index.mjs`
+- Output directory: `public`
+
+The search index is generated at build time, so it is not committed
+(`public/api/data/` is gitignored). jsDelivr needs no deployment step - it
+serves the SVGs straight from the GitHub repository.
 
 ## Adding a pack
 
