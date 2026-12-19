@@ -1,10 +1,10 @@
 # Free Svg Api
 
-A free, API-ready collection of SVG icons and illustrations — **65,780 SVGs** in
-9 icon packs and 29 illustration packs, organised in clean lowercase-kebab
+A free, API-ready collection of SVG icons and illustrations — **78,447 SVGs** in
+9 icon packs and 25 illustration categories, organised in clean lowercase-kebab
 folders so every asset has a predictable, URL-friendly path.
 
-**Progress:** 65,780 / 65,780 SVGs committed (100.0%)
+**Progress:** 78,447 / 78,447 SVGs committed (100.0%)
 
 > The SVGs are served through the jsDelivr CDN, and a small dependency-free API
 > layer (`functions/`, Cloudflare Pages Functions) provides search, packs,
@@ -15,8 +15,8 @@ folders so every asset has a predictable, URL-friendly path.
 | Collection      | Packs | SVGs          |
 | --------------- | ----: | ------------: |
 | `icons/`        |     9 |        64,406 |
-| `illustrations/`|    29 |         1,374 |
-| **Total**       |  **38** |   **65,780** |
+| `illustrations/`|    25 |        14,041 |
+| **Total**       |  **34** |   **78,447** |
 
 ## Folder structure
 
@@ -32,36 +32,32 @@ folders so every asset has a predictable, URL-friendly path.
 │   ├── remix/                  #  3,188
 │   ├── solara/                 #  7,401
 │   └── tabler/                 #  6,092
-├── illustrations/              # 1,374 SVGs, grouped by type
-│   ├── andy/                   # scenes/
-│   ├── angle/                  # scenes/
-│   ├── blues/                  # scenes/
-│   ├── claude-mascot-pack/     # (flat)
-│   ├── clippy-christmas/       # scenes/
-│   ├── color-app/              # scenes/
-│   ├── daily/                  # characters/, elements/
-│   ├── doodle-hand-drawn-goodle/          # (flat)
-│   ├── doodle-pop-colorful-activities/    # (flat)
-│   ├── drawink-peace/          # scenes/
-│   ├── figure-ecology/         # scenes/
-│   ├── ghost-builder/          # characters/, elements/, scenes/
-│   ├── grain-reframed/         # scenes/
-│   ├── halftone/               # scenes/
-│   ├── halloween/              # scenes/
-│   ├── hannah-social-issues/   # scenes/
-│   ├── hipster/                # backgrounds/, scenes/
-│   ├── loomies/                # scenes/
-│   ├── loomies-2/              # scenes/
-│   ├── noodle/                 # scenes/
-│   ├── occupation/             # scenes/
-│   ├── oneline-halloween-special/         # (flat)
-│   ├── outlinetone-people/     # scenes/
-│   ├── overlap-status/         # scenes/
-│   ├── product-hunt/           # scenes/
-│   ├── sharpie-valentine/      # scenes/
-│   ├── viralo-christmas/       # (flat)
-│   ├── white-christmas/        # scenes/
-│   └── zanzi/                  # scenes/
+├── illustrations/              # 14,041 SVGs, grouped by theme
+│   ├── ai-machine-learning/    #   114
+│   ├── business-finance/       #   789
+│   ├── career-office/          #   420
+│   ├── communication-messaging/#   557
+│   ├── data-analytics/         #   463
+│   ├── design-creative/        #   610
+│   ├── development-coding/     #   312
+│   ├── ecommerce-shopping/     #   376
+│   ├── education-learning/     #   669
+│   ├── entertainment-media/    #   608
+│   ├── events-celebration/     #   323
+│   ├── files-documents/        #   387
+│   ├── fitness-sports/         #   643
+│   ├── food-drink/             #   395
+│   ├── health-wellness/        #   689
+│   ├── home-lifestyle/         #   746
+│   ├── marketing-social-media/ #   336
+│   ├── miscellaneous/          #     2
+│   ├── mobile-web/             #   662
+│   ├── nature-environment/     # 1,200
+│   ├── people-relationships/   # 1,620
+│   ├── productivity-organization/ # 909
+│   ├── science-space/          #   199
+│   ├── security-privacy/       #   216
+│   └── travel-transportation/  #   796
 ├── functions/                  # Cloudflare Pages Functions (the API)
 │   ├── _lib.js                 #   shared helpers (URLs, index loading)
 │   ├── _middleware.js          #   CORS
@@ -95,45 +91,39 @@ Icon files are flat inside each pack and already use lowercase-kebab names,
 e.g. `icons/bootstrap/0-circle-fill.svg`, `icons/tabler/abacus.svg`
 (names vary by pack — browse the folder).
 
-## Illustration packs
+## Illustration categories
 
-| Folder | SVGs | Subfolders | Status |
-| ------ | ---: | ---------- | ------ |
-| `illustrations/andy/` | 70 | `scenes/` | ✅ |
-| `illustrations/angle/` | 80 | `scenes/` | ✅ |
-| `illustrations/blues/` | 60 | `scenes/` | ✅ |
-| `illustrations/claude-mascot-pack/` | 75 | — | ✅ |
-| `illustrations/clippy-christmas/` | 31 | `scenes/` | ✅ |
-| `illustrations/color-app/` | 25 | `scenes/` | ✅ |
-| `illustrations/daily/` | 50 | `characters/`, `elements/` | ✅ |
-| `illustrations/doodle-hand-drawn-goodle/` | 25 | — | ✅ |
-| `illustrations/doodle-pop-colorful-activities/` | 40 | — | ✅ |
-| `illustrations/drawink-peace/` | 25 | `scenes/` | ✅ |
-| `illustrations/figure-ecology/` | 25 | `scenes/` | ✅ |
-| `illustrations/ghost-builder/` | 165 | `characters/`, `elements/`, `scenes/` | ✅ |
-| `illustrations/grain-reframed/` | 25 | `scenes/` | ✅ |
-| `illustrations/halftone/` | 25 | `scenes/` | ✅ |
-| `illustrations/halloween/` | 25 | `scenes/` | ✅ |
-| `illustrations/hannah-social-issues/` | 25 | `scenes/` | ✅ |
-| `illustrations/hipster/` | 124 | `backgrounds/`, `scenes/` | ✅ |
-| `illustrations/loomies/` | 39 | `scenes/` | ✅ |
-| `illustrations/loomies-2/` | 67 | `scenes/` | ✅ |
-| `illustrations/noodle/` | 50 | `scenes/` | ✅ |
-| `illustrations/occupation/` | 50 | `scenes/` | ✅ |
-| `illustrations/oneline-halloween-special/` | 25 | — | ✅ |
-| `illustrations/outlinetone-people/` | 99 | `scenes/` | ✅ |
-| `illustrations/overlap-status/` | 25 | `scenes/` | ✅ |
-| `illustrations/product-hunt/` | 13 | `scenes/` | ✅ |
-| `illustrations/sharpie-valentine/` | 25 | `scenes/` | ✅ |
-| `illustrations/viralo-christmas/` | 25 | — | ✅ |
-| `illustrations/white-christmas/` | 11 | `scenes/` | ✅ |
-| `illustrations/zanzi/` | 50 | `scenes/` | ✅ |
+| Folder | SVGs | Status |
+| ------ | ---: | ------ |
+| `illustrations/ai-machine-learning/` | 114 | ✅ |
+| `illustrations/business-finance/` | 789 | ✅ |
+| `illustrations/career-office/` | 420 | ✅ |
+| `illustrations/communication-messaging/` | 557 | ✅ |
+| `illustrations/data-analytics/` | 463 | ✅ |
+| `illustrations/design-creative/` | 610 | ✅ |
+| `illustrations/development-coding/` | 312 | ✅ |
+| `illustrations/ecommerce-shopping/` | 376 | ✅ |
+| `illustrations/education-learning/` | 669 | ✅ |
+| `illustrations/entertainment-media/` | 608 | ✅ |
+| `illustrations/events-celebration/` | 323 | ✅ |
+| `illustrations/files-documents/` | 387 | ✅ |
+| `illustrations/fitness-sports/` | 643 | ✅ |
+| `illustrations/food-drink/` | 395 | ✅ |
+| `illustrations/health-wellness/` | 689 | ✅ |
+| `illustrations/home-lifestyle/` | 746 | ✅ |
+| `illustrations/marketing-social-media/` | 336 | ✅ |
+| `illustrations/miscellaneous/` | 2 | ✅ |
+| `illustrations/mobile-web/` | 662 | ✅ |
+| `illustrations/nature-environment/` | 1,200 | ✅ |
+| `illustrations/people-relationships/` | 1,620 | ✅ |
+| `illustrations/productivity-organization/` | 909 | ✅ |
+| `illustrations/science-space/` | 199 | ✅ |
+| `illustrations/security-privacy/` | 216 | ✅ |
+| `illustrations/travel-transportation/` | 796 | ✅ |
 
-Illustration file names keep the original descriptive names from their source
-packs (category + keywords, e.g.
-`illustrations/andy/scenes/Achievement and Success _ achievement, success, ….svg`).
-They contain spaces and commas, so URL-encode them when referencing directly
-from a browser (many browsers/static hosts handle this automatically).
+Illustration files are flat inside each category and use lowercase-kebab names,
+e.g. `illustrations/ai-machine-learning/artificial-intelligence.svg`,
+`illustrations/science-space/astronaut-rafiki.svg` (browse the folder).
 
 
 ## Usage
@@ -145,12 +135,12 @@ No build step — reference the SVGs by path:
 <img src="icons/bootstrap/0-circle-fill.svg" alt="0 circle fill icon" width="24" height="24">
 
 <!-- Illustration -->
-<img src="illustrations/noodle/scenes/business _ start up, launch, rocket, travel, transportation, speed, express, man, people.svg" alt="">
+<img src="illustrations/science-space/astronaut-amico.svg" alt="">
 ```
 
 ```css
 .hero {
-  background-image: url("illustrations/white-christmas/scenes/holidays and occasions _ christmas, winter, santa, children, claus, tree, season, man, holiday.svg");
+  background-image: url("illustrations/events-celebration/4th-of-july-amico.svg");
 }
 ```
 
@@ -204,12 +194,12 @@ serves the SVGs straight from the GitHub repository.
 
 ## Adding a pack
 
-1. Add it under `icons/{pack-name}/` or `illustrations/{pack-name}/` using
+1. Add it under `icons/{pack-name}/` or `illustrations/{category-name}/` using
    lowercase-kebab (drop redundant `-svg`/`-illustrations`/`-free` suffixes).
-2. For illustrations, group files into `scenes/`, `characters/`, `elements/`
-   and/or `backgrounds/` when the source pack has those groupings; leave flat
-   otherwise.
-3. Update the counts/tables in this README.
+2. Illustration files are flat inside their category folder and use
+   lowercase-kebab names.
+3. Update the counts/tables in this README and rebuild the search index
+   (`npm run build`).
 
 ## License
 

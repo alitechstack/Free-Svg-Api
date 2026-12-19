@@ -20,12 +20,12 @@
 
 <header class="hero container">
   <h1>API Documentation</h1>
-  <p class="lead">A free JSON API over 65,780 SVG icons and illustrations. No auth, no keys, CORS enabled.</p>
+  <p class="lead">A free JSON API over 78,447 SVG icons and illustrations. No auth, no keys, CORS enabled.</p>
   <div class="pill-row">
     <span class="pill">Base URL: <code data-origin>https://free-svg-api.pages.dev</code></span>
     <span class="pill">Free &amp; open</span>
     <span class="pill">CORS: *</span>
-    <span class="pill">65,780 SVGs</span>
+    <span class="pill">78,447 SVGs</span>
   </div>
 </header>
 
@@ -70,33 +70,33 @@
           <tbody>
             <tr><td><code>q</code></td><td>string</td><td>Keywords, e.g. <code>rocket</code>. Multiple words must all match.</td></tr>
             <tr><td><code>type</code></td><td>string</td><td><code>icon</code> or <code>illustration</code>. Default: all.</td></tr>
-            <tr><td><code>pack</code></td><td>string</td><td>Pack name, e.g. <code>noodle</code>. See <a href="#packs">/api/packs</a>.</td></tr>
+            <tr><td><code>pack</code></td><td>string</td><td>Pack name, e.g. <code>science-space</code>. See <a href="#packs">/api/packs</a>.</td></tr>
             <tr><td><code>limit</code></td><td>number</td><td>1-100, default <code>20</code>.</td></tr>
             <tr><td><code>offset</code></td><td>number</td><td>Pagination offset, default <code>0</code>.</td></tr>
           </tbody>
         </table>
         <div class="codeblock">
-          <pre><code>curl "<span data-origin>https://free-svg-api.pages.dev</span>/api/search?q=rocket&amp;type=illustration&amp;limit=2"</code></pre>
+          <pre><code>curl "<span data-origin>https://free-svg-api.pages.dev</span>/api/search?q=astronaut&amp;type=illustration&amp;limit=1"</code></pre>
           <button class="copy-btn" type="button">Copy</button>
         </div>
         <div class="codeblock">
           <pre><code>{
-  "query": "rocket",
+  "query": "astronaut",
   "type": "illustration",
   "pack": "all",
-  "total": 6,
-  "limit": 2,
+  "total": 29,
+  "limit": 1,
   "offset": 0,
   "results": [
     {
-      "id": "illustrations/noodle/scenes/business _ start up, launch, rocket, ....svg",
-      "name": "Business",
-      "pack": "noodle",
+      "id": "illustrations/science-space/astronaut.svg",
+      "name": "astronaut",
+      "pack": "science-space",
       "type": "illustration",
-      "category": "scenes",
-      "keywords": ["start", "up", "launch", "rocket", "travel", "speed"],
-      "preview_url": "https://cdn.jsdelivr.net/gh/alitechstack/Free-Svg-Api@main/illustrations/noodle/scenes/business%20_%20start%20up%2C%20launch%2C%20rocket%2C%20....svg",
-      "download_url": "https://free-svg-api.pages.dev/api/download?path=illustrations%2Fnoodle%2Fscenes%2Fbusiness%20_%20start%20up....svg"
+      "category": "",
+      "keywords": [],
+      "preview_url": "https://cdn.jsdelivr.net/gh/alitechstack/Free-Svg-Api@main/illustrations/science-space/astronaut.svg",
+      "download_url": "https://free-svg-api.pages.dev/api/download?path=illustrations%2Fscience-space%2Fastronaut.svg"
     }
   ]
 }</code></pre>
@@ -109,10 +109,10 @@
       <h2>Packs</h2>
       <div class="endpoint">
         <h3><span class="method">GET</span> <code>/api/packs</code></h3>
-        <p>All 38 packs with type, SVG count, categories and a sample preview URL.</p>
+        <p>All 34 packs with type, SVG count, categories and a sample preview URL.</p>
         <div class="codeblock">
           <pre><code>{
-  "total": 65780,
+  "total": 78447,
   "packs": [
     {
       "name": "bootstrap",
