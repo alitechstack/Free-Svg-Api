@@ -264,3 +264,5 @@ main { padding-bottom: 60px; }
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .notfound p { color: var(--muted); margin: 8px 0 24px; }
+
+.bmc-wrap { margin-top: 14px; }
