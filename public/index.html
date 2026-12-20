@@ -24,7 +24,8 @@
 
   <form id="search-form" class="searchbar" role="search">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder="Search icons and illustrations..." autocomplete="off" spellcheck="false" aria-label="Search SVGs">
+    <input id="q" type="search" placeholder="Search icons and illustrations..." autocomplete="off" spellcheck="false" aria-label="Search SVGs" list="suggestions">
+    <datalist id="suggestions"></datalist>
     <kbd>/</kbd>
   </form>
 
@@ -307,7 +308,26 @@
     else debounceTimer = setTimeout(run, 400);
   }
 
-  els.q.addEventListener("input", () => runSearch());
+  let suggestTimer;
+  els.q.addEventListener("input", () => {
+    runSearch();
+    clearTimeout(suggestTimer);
+    const q = els.q.value.trim();
+    if (!q) {
+      $("#suggestions").replaceChildren();
+      return;
+    }
+    suggestTimer = setTimeout(async () => {
+      try {
+        const params = new URLSearchParams({ q, limit: 8 });
+        if (state.type) params.set("type", state.type);
+        const res = await fetch(`/api/suggest?${params}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        $("#suggestions").replaceChildren(...data.suggestions.map((s) => new Option(s.text)));
+      } catch {}
+    }, 250);
+  });
   els.form.addEventListener("submit", (event) => {
     event.preventDefault();
     runSearch(true);

@@ -3,6 +3,7 @@ export const BRANCH = "main";
 export const CDN_BASE = `https://cdn.jsdelivr.net/gh/${REPO}@${BRANCH}/`;
 export const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/`;
 export const INDEX_PATH = "/api/data/index.json";
+export const VOCAB_PATH = "/api/data/vocab.json";
 export const TYPES = ["icon", "illustration"];
 
 export const corsHeaders = {
@@ -40,6 +41,12 @@ export function categoryOf(path) {
   return parts.length > 3 ? parts.slice(2, -1).join("/") : "";
 }
 
+export function clampInt(value, min, max, fallback) {
+  const n = Number.parseInt(value, 10);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+}
+
 export function parseType(value) {
   const v = (value || "").toLowerCase();
   if (v.startsWith("icon")) return 0;
@@ -61,28 +68,31 @@ export function entryToResult(entry, index, origin) {
   };
 }
 
-let memoryIndex = null;
+const memoryCache = new Map();
 
-export async function loadIndex(env, request) {
-  if (memoryIndex) return memoryIndex;
+export async function loadData(env, request, path) {
+  if (memoryCache.has(path)) return memoryCache.get(path);
   const version = env?.CF_PAGES_COMMIT_SHA || "dev";
-  const url = new URL(`${INDEX_PATH}?v=${version}`, request.url);
+  const url = new URL(`${path}?v=${version}`, request.url);
   const cache = globalThis.caches?.default;
   if (cache) {
     const hit = await cache.match(url);
     if (hit) {
-      memoryIndex = await hit.json();
-      return memoryIndex;
+      const data = await hit.json();
+      memoryCache.set(path, data);
+      return data;
     }
   }
   const res = env?.ASSETS ? await env.ASSETS.fetch(url) : await fetch(url);
   if (!res.ok) return null;
   const text = await res.text();
+  let data;
   try {
-    memoryIndex = JSON.parse(text);
+    data = JSON.parse(text);
   } catch {
     return null;
   }
+  memoryCache.set(path, data);
   if (cache) {
     await cache.put(
       url,
@@ -91,5 +101,20 @@ export async function loadIndex(env, request) {
       }),
     );
   }
-  return memoryIndex;
+  return data;
+}
+
+export function loadIndex(env, request) {
+  return loadData(env, request, INDEX_PATH);
+}
+
+export function loadVocab(env, request) {
+  return loadData(env, request, VOCAB_PATH);
+}
+
+export function missingIndex() {
+  return json(
+    { error: "Search index unavailable", hint: "Run `node scripts/build-index.mjs` before deploying." },
+    503,
+  );
 }

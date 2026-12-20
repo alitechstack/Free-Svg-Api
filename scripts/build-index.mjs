@@ -29,6 +29,13 @@ function normalizeKeywords(text) {
 const packs = [];
 const packIndex = new Map();
 const entries = [];
+const vocab = new Set();
+
+function addToVocab(text) {
+  for (const word of text.toLowerCase().split(/[^a-z0-9]+/)) {
+    if (word.length >= 3) vocab.add(word);
+  }
+}
 
 for (const collection of COLLECTIONS) {
   const collectionDir = join(root, collection);
@@ -65,6 +72,9 @@ for (const collection of COLLECTIONS) {
       name = base.replace(/-/g, " ");
     }
 
+    addToVocab(name);
+    addToVocab(keywords);
+    addToVocab(packName);
     entries.push([path, idx, typeIdx, name, keywords]);
   }
 }
@@ -75,8 +85,12 @@ const index = { version: 1, packs, entries };
 const json = JSON.stringify(index);
 writeFileSync(join(outDir, "index.json"), json);
 
+const vocabJson = JSON.stringify([...vocab].sort());
+writeFileSync(join(outDir, "vocab.json"), vocabJson);
+
 const sizeMb = (Buffer.byteLength(json) / 1024 / 1024).toFixed(2);
 console.log(`Indexed ${entries.length} SVGs across ${packs.length} packs -> public/api/data/index.json (${sizeMb} MB)`);
+console.log(`Vocabulary: ${vocab.size} words -> public/api/data/vocab.json`);
 for (const pack of packs) {
   console.log(`  ${pack.type.padEnd(12)} ${pack.name.padEnd(40)} ${pack.count}`);
 }

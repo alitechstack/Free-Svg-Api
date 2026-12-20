@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Search the collection
+    url: https://free-svg-api.pages.dev/
+    about: Check whether the SVG or pack already exists.
+  - name: API documentation
+    url: https://free-svg-api.pages.dev/docs
+    about: Browse the API reference before filing an issue.

@@ -1,0 +1,52 @@
+name: Request a pack
+description: Suggest a new icon or illustration pack to add to the collection.
+title: "[Pack request]: "
+labels: ["pack request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a pack. First check it is not already in the collection - search at https://free-svg-api.pages.dev/ or browse `/api/packs`.
+  - type: input
+    id: pack-name
+    attributes:
+      label: Pack name
+      description: Proposed folder name in lowercase-kebab.
+      placeholder: e.g. cool-icons
+    validations:
+      required: true
+  - type: dropdown
+    id: pack-type
+    attributes:
+      label: Type
+      options:
+        - Icons
+        - Illustrations
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source URL
+      description: Where the pack can be downloaded.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: The pack's license. Required so redistribution can be verified.
+      placeholder: e.g. MIT, CC0, CC-BY-4.0
+    validations:
+      required: true
+  - type: input
+    id: count
+    attributes:
+      label: Approximate SVG count
+      placeholder: "e.g. 120"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes
+      description: Style, keywords, why it fits the collection.

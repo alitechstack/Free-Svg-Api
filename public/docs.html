@@ -34,6 +34,7 @@
     <a href="#overview">Overview</a>
     <a href="#concepts">Preview vs download</a>
     <a href="#search">GET /api/search</a>
+    <a href="#suggest">GET /api/suggest</a>
     <a href="#packs">GET /api/packs</a>
     <a href="#random">GET /api/random</a>
     <a href="#download">GET /api/download</a>
@@ -73,8 +74,11 @@
             <tr><td><code>pack</code></td><td>string</td><td>Pack name, e.g. <code>science-space</code>. See <a href="#packs">/api/packs</a>.</td></tr>
             <tr><td><code>limit</code></td><td>number</td><td>1-100, default <code>20</code>.</td></tr>
             <tr><td><code>offset</code></td><td>number</td><td>Pagination offset, default <code>0</code>.</td></tr>
+            <tr><td><code>sort</code></td><td>string</td><td><code>relevance</code> (default), <code>name</code> or <code>pack</code>.</td></tr>
+            <tr><td><code>fields</code></td><td>string</td><td>Comma-separated result fields: <code>id,name,pack,type,category,keywords,preview_url,download_url</code>.</td></tr>
           </tbody>
         </table>
+        <p>If a query has no exact matches, the API retries with typo-tolerant matching (edit distance 1-2) and sets <code>"fuzzy": true</code> in the response.</p>
         <div class="codeblock">
           <pre><code>curl "<span data-origin>https://free-svg-api.pages.dev</span>/api/search?q=astronaut&amp;type=illustration&amp;limit=1"</code></pre>
           <button class="copy-btn" type="button">Copy</button>
@@ -98,6 +102,31 @@
       "preview_url": "https://cdn.jsdelivr.net/gh/alitechstack/Free-Svg-Api@main/illustrations/science-space/astronaut.svg",
       "download_url": "https://free-svg-api.pages.dev/api/download?path=illustrations%2Fscience-space%2Fastronaut.svg"
     }
+  ]
+}</code></pre>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="suggest">
+      <h2>Suggest</h2>
+      <div class="endpoint">
+        <h3><span class="method">GET</span> <code>/api/suggest</code></h3>
+        <p>Autocomplete for typeahead: matching names with counts, prefix matches first. Parameters: <code>q</code> (required),
+          <code>type</code>, <code>limit</code> (1-25, default 10).</p>
+        <div class="codeblock">
+          <pre><code>curl "<span data-origin>https://free-svg-api.pages.dev</span>/api/suggest?q=rock&amp;limit=3"</code></pre>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <div class="codeblock">
+          <pre><code>{
+  "query": "rock",
+  "type": "all",
+  "suggestions": [
+    { "text": "rocket-launch-success", "count": 1 },
+    { "text": "rock", "count": 2 },
+    { "text": "rocket", "count": 6 }
   ]
 }</code></pre>
           <button class="copy-btn" type="button">Copy</button>
@@ -150,10 +179,14 @@
           <thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead>
           <tbody>
             <tr><td><code>path</code></td><td>string</td><td>Required. Path under <code>icons/</code> or <code>illustrations/</code>.</td></tr>
+            <tr><td><code>color</code></td><td>string</td><td>Optional hex color (with or without <code>#</code>) to recolor the SVG. Replaces fill/stroke/stop-color values (hex, rgb(), currentColor).</td></tr>
           </tbody>
         </table>
         <div class="codeblock">
-          <pre><code>curl -OJ "<span data-origin>https://free-svg-api.pages.dev</span>/api/download?path=icons/bootstrap/0-circle-fill.svg"</code></pre>
+          <pre><code>curl -OJ "<span data-origin>https://free-svg-api.pages.dev</span>/api/download?path=icons/bootstrap/0-circle-fill.svg"
+
+# recolor to blue
+curl -OJ "<span data-origin>https://free-svg-api.pages.dev</span>/api/download?path=icons/bootstrap/0-circle-fill.svg&amp;color=5aa9ff"</code></pre>
           <button class="copy-btn" type="button">Copy</button>
         </div>
         <div class="codeblock">

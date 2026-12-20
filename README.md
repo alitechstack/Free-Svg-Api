@@ -161,10 +161,11 @@ served at `/` and full API documentation at `/docs`.
 
 | Endpoint | Description |
 | -------- | ----------- |
-| `GET /api/search?q=&type=&pack=&limit=&offset=` | Keyword search over names, keywords and paths. `type`: `icon` or `illustration`. `limit`: 1–100 (default 20). |
+| `GET /api/search?q=&type=&pack=&limit=&offset=&sort=&fields=` | Keyword search over names, keywords and paths, with a typo-tolerant fallback (`fuzzy: true` in the response). `type`: `icon` or `illustration`. `limit`: 1–100 (default 20). `sort`: `relevance`, `name`, `pack`. `fields`: comma-separated result fields. |
+| `GET /api/suggest?q=&type=&limit=` | Autocomplete: matching names with counts (default 10, max 25). |
 | `GET /api/packs` | All packs with counts, categories and a sample preview. |
 | `GET /api/random?type=` | A random SVG. |
-| `GET /api/download?path=` | The SVG with `Content-Disposition: attachment` (forces a file download). |
+| `GET /api/download?path=&color=` | The SVG with `Content-Disposition: attachment` (forces a file download). `color`: optional hex color to recolor the SVG (fill/stroke/stop-color). |
 | `GET /api` | Endpoint documentation. |
 
 Every search result includes two ready-to-use URLs:
