@@ -1,10 +1,10 @@
 # Free Svg Api
 
-A free, API-ready collection of SVG icons and illustrations — **78,447 SVGs** in
-9 icon packs and 25 illustration categories, organised in clean lowercase-kebab
-folders so every asset has a predictable, URL-friendly path.
+A free, API-ready collection of SVG icons, illustrations and flags — **79,003 SVGs** in
+9 icon packs, 25 illustration categories and 2 flag packs, organised in clean
+lowercase-kebab folders so every asset has a predictable, URL-friendly path.
 
-**Progress:** 78,447 / 78,447 SVGs committed (100.0%)
+**Progress:** 79,003 / 79,003 SVGs committed (100.0%)
 
 > The SVGs are served through the jsDelivr CDN, and a small dependency-free API
 > layer (`functions/`, Cloudflare Pages Functions) provides search, packs,
@@ -16,7 +16,8 @@ folders so every asset has a predictable, URL-friendly path.
 | --------------- | ----: | ------------: |
 | `icons/`        |     9 |        64,406 |
 | `illustrations/`|    25 |        14,041 |
-| **Total**       |  **34** |   **78,447** |
+| `flags/`        |     2 |           556 |
+| **Total**       |  **36** |   **79,003** |
 
 ## Folder structure
 
@@ -58,6 +59,10 @@ folders so every asset has a predictable, URL-friendly path.
 │   ├── science-space/          #   199
 │   ├── security-privacy/       #   216
 │   └── travel-transportation/  #   796
+├── flags/                      # 556 SVGs (278 flags x 2 formats)
+│   ├── lipis-4x3/              # 4:3 ratio flags
+│   ├── lipis-1x1/              # 1:1 square flags
+│   └── country-names.json      # ISO code -> country name map
 ├── functions/                  # Cloudflare Pages Functions (the API)
 │   ├── _lib.js                 #   shared helpers (URLs, index loading)
 │   ├── _middleware.js          #   CORS
@@ -131,6 +136,18 @@ Illustration files are flat inside each category and use lowercase-kebab names,
 e.g. `illustrations/ai-machine-learning/artificial-intelligence.svg`,
 `illustrations/science-space/astronaut-rafiki.svg` (browse the folder).
 
+## Flag packs
+
+| Folder | SVGs | Format | Status |
+| ------ | ---: | ------ | ------ |
+| `flags/lipis-4x3/` | 278 | 4:3 | ✅ |
+| `flags/lipis-1x1/` | 278 | 1:1 | ✅ |
+
+Flags come from [flag-icons](https://flagicons.lipis.dev/) by Panayiotis
+Lipiridis (MIT, see `flags/LICENSES-lipis-flag-icons.txt`). File names are ISO
+3166-1 alpha-2 codes (`us.svg`, `gb-eng.svg`); the full names live in
+`flags/country-names.json` and are searchable through the API.
+
 
 ## Usage
 
@@ -201,8 +218,9 @@ serves the SVGs straight from the GitHub repository.
 
 ## Adding a pack
 
-1. Add it under `icons/{pack-name}/` or `illustrations/{category-name}/` using
-   lowercase-kebab (drop redundant `-svg`/`-illustrations`/`-free` suffixes).
+1. Add it under `icons/{pack-name}/`, `illustrations/{category-name}/` or
+   `flags/{pack-name}/` using lowercase-kebab (drop redundant
+   `-svg`/`-illustrations`/`-free` suffixes).
 2. Illustration files are flat inside their category folder and use
    lowercase-kebab names.
 3. Update the counts/tables in this README and rebuild the search index

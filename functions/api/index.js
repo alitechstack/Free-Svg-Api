@@ -14,7 +14,7 @@ export async function onRequestGet({ request }) {
     },
     params: {
       q: "keyword query (matches names, keywords and paths; typo-tolerant fallback)",
-      type: "icon | illustration (optional)",
+      type: "icon | illustration | flag (optional)",
       pack: "pack name, e.g. science-space (optional)",
       limit: "1-100, default 20 (suggest: 1-25, default 10)",
       offset: "pagination offset, default 0",

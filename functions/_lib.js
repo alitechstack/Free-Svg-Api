@@ -4,7 +4,7 @@ export const CDN_BASE = `https://cdn.jsdelivr.net/gh/${REPO}@${BRANCH}/`;
 export const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/`;
 export const INDEX_PATH = "/api/data/index.json";
 export const VOCAB_PATH = "/api/data/vocab.json";
-export const TYPES = ["icon", "illustration"];
+export const TYPES = ["icon", "illustration", "flag"];
 
 export const corsHeaders = {
   "access-control-allow-origin": "*",
@@ -51,6 +51,7 @@ export function parseType(value) {
   const v = (value || "").toLowerCase();
   if (v.startsWith("icon")) return 0;
   if (v.startsWith("illustr")) return 1;
+  if (v.startsWith("flag")) return 2;
   return null;
 }
 

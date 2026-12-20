@@ -1,10 +1,12 @@
-import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const COLLECTIONS = ["icons", "illustrations"];
-const TYPES = ["icon", "illustration"];
+const COLLECTIONS = { icons: 0, illustrations: 1, flags: 2 };
+const TYPES = ["icon", "illustration", "flag"];
+const flagNamesPath = join(root, "flags", "country-names.json");
+const flagNames = existsSync(flagNamesPath) ? JSON.parse(readFileSync(flagNamesPath, "utf8")) : {};
 
 function walk(dir, files = []) {
   for (const name of readdirSync(dir)) {
@@ -37,10 +39,9 @@ function addToVocab(text) {
   }
 }
 
-for (const collection of COLLECTIONS) {
+for (const [collection, typeIdx] of Object.entries(COLLECTIONS)) {
   const collectionDir = join(root, collection);
   if (!existsSync(collectionDir)) continue;
-  const typeIdx = collection === "icons" ? 0 : 1;
   for (const file of walk(collectionDir).sort()) {
     const path = relative(root, file).split(sep).join("/");
     const parts = path.split("/");
@@ -70,6 +71,9 @@ for (const collection of COLLECTIONS) {
       keywords = normalizeKeywords(base.slice(underscore + 1));
     } else if (typeIdx === 0) {
       name = base.replace(/-/g, " ");
+    } else if (typeIdx === 2) {
+      name = flagNames[base] || base.toUpperCase();
+      keywords = base;
     }
 
     addToVocab(name);

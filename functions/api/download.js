@@ -1,6 +1,6 @@
 import { CDN_BASE, RAW_BASE, corsHeaders, encodePath, json } from "../_lib.js";
 
-const PATH_RE = /^(icons|illustrations)\/[a-z0-9-]+\/(?:[^/]+\/)*[^/]+\.svg$/i;
+const PATH_RE = /^(icons|illustrations|flags)\/[a-z0-9-]+\/(?:[^/]+\/)*[^/]+\.svg$/i;
 const COLOR_ATTR_RE = /\b(fill|stroke|stop-color)="([^"]*)"/gi;
 const COLOR_CSS_RE = /\b(fill|stroke|stop-color)\s*:\s*([^;}]+)/gi;
 
