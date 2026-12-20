@@ -43,7 +43,6 @@
 <main class="container">
   <div id="status" class="status" aria-live="polite"></div>
   <div id="results" class="grid"></div>
-  <div id="sentinel"></div>
   <button id="more" type="button" class="ghost" hidden>Load more</button>
 </main>
 
@@ -75,7 +74,7 @@
 
   const els = {
     form: $("#search-form"), q: $("#q"), type: $("#type"), pack: $("#pack"), random: $("#random"),
-    stats: $("#stats"), status: $("#status"), results: $("#results"), more: $("#more"), sentinel: $("#sentinel"),
+    stats: $("#stats"), status: $("#status"), results: $("#results"), more: $("#more"),
     modal: $("#modal"), modalClose: $("#modal-close"), mImg: $("#m-img"), mName: $("#m-name"),
     mPath: $("#m-path"), mChips: $("#m-chips"), mCopyPreview: $("#m-copy-preview"),
     mCopyDownload: $("#m-copy-download"), mCopyCode: $("#m-copy-code"), mDownload: $("#m-download"),
@@ -266,7 +265,6 @@
       for (const item of data.results) els.results.append(card(item));
       els.more.hidden = state.offset >= state.total || data.results.length === 0;
       updateStatus();
-      maybeLoadMore();
     } catch (err) {
       if (err.name === "AbortError" || seq !== state.seq) return;
       els.results.querySelectorAll(".skeleton").forEach((node) => node.remove());
@@ -275,11 +273,6 @@
     } finally {
       if (seq === state.seq) state.loading = false;
     }
-  }
-
-  function maybeLoadMore() {
-    if (state.loading || state.offset >= state.total) return;
-    if (els.sentinel.getBoundingClientRect().top < window.innerHeight + 200) search(false);
   }
 
   async function loadPacks() {
@@ -305,11 +298,13 @@
   function runSearch(immediate = false) {
     clearTimeout(debounceTimer);
     const run = () => {
-      state.q = els.q.value.trim();
+      const q = els.q.value.trim();
+      if (!immediate && q === state.q) return;
+      state.q = q;
       search(true);
     };
     if (immediate) run();
-    else debounceTimer = setTimeout(run, 300);
+    else debounceTimer = setTimeout(run, 400);
   }
 
   els.q.addEventListener("input", () => runSearch());
@@ -353,12 +348,41 @@
     }
   });
 
-  new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting) maybeLoadMore();
-  }).observe(els.sentinel);
-
   loadPacks();
   search(true);
 </script>
+
+<footer class="site-footer">
+  <div class="footer-inner container">
+    <div class="footer-brand">
+      <a class="brand" href="/"><span class="dot"></span> Free SVG API</a>
+      <p>78,447 free icons and illustrations, served through the jsDelivr CDN and a small Cloudflare Pages API.</p>
+    </div>
+    <nav class="footer-cols" aria-label="Footer">
+      <div>
+        <h4>Product</h4>
+        <a href="/">Search</a>
+        <a href="/docs">API Docs</a>
+        <a href="/api">API Index</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms of Use</a>
+        <a href="/license">License</a>
+      </div>
+      <div>
+        <h4>Community</h4>
+        <a href="https://github.com/alitechstack/Free-Svg-Api" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/alitechstack/Free-Svg-Api/issues" target="_blank" rel="noopener">Issues</a>
+      </div>
+    </nav>
+  </div>
+  <div class="footer-bottom container">
+    <span>&copy; <span class="js-year">2026</span> Free SVG API - MIT licensed</span>
+    <span>No cookies, no tracking</span>
+  </div>
+</footer>
+<script>document.querySelectorAll(".js-year").forEach((el) => (el.textContent = new Date().getFullYear()));</script>
 </body>
 </html>

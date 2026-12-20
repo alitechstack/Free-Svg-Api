@@ -63,7 +63,13 @@ folders so every asset has a predictable, URL-friendly path.
 │   ├── _middleware.js          #   CORS
 │   └── api/                    #   /api, /api/search, /api/packs, /api/random, /api/download
 ├── public/                     # Pages output dir
-│   ├── index.html              #   demo search UI
+│   ├── index.html              #   search UI
+│   ├── docs.html               #   API documentation
+│   ├── privacy.html            #   privacy policy
+│   ├── terms.html              #   terms of use
+│   ├── license.html            #   license
+│   ├── 404.html                #   not-found page
+│   ├── style.css               #   shared styles
 │   └── api/data/index.json     #   generated search index (gitignored)
 ├── scripts/
 │   └── build-index.mjs         # scans the SVGs and generates the index
